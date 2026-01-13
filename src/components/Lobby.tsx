@@ -43,15 +43,15 @@ export function Lobby({ onStartGame, onResetGame }: LobbyProps) {
             </div>
           </motion.div>
           <h1 className="text-4xl font-bold text-white mb-2">
-            THE <span className="text-red-500">IMPOSTOR</span>
+            EL <span className="text-red-500">IMPOSTOR</span>
           </h1>
-          <p className="text-cyan-400 text-sm">Space Cyberpunk Edition</p>
+          <p className="text-cyan-400 text-sm">Edición Cyberpunk Espacial</p>
         </div>
 
         <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 mb-4 border border-cyan-500/20">
           <div className="flex items-center gap-2 mb-4">
             <UserPlus className="w-5 h-5 text-cyan-400" />
-            <h2 className="text-xl font-bold text-white">Add Players</h2>
+            <h2 className="text-xl font-bold text-white">Agregar Jugadores</h2>
           </div>
 
           <div className="flex gap-2 mb-4">
@@ -60,7 +60,7 @@ export function Lobby({ onStartGame, onResetGame }: LobbyProps) {
               value={inputName}
               onChange={(e) => setInputName(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && addPlayer()}
-              placeholder="Enter player name..."
+              placeholder="Nombre del jugador..."
               maxLength={20}
               className="flex-1 bg-gray-900 text-white px-4 py-3 rounded-lg border border-cyan-500/30 focus:border-cyan-500 focus:outline-none"
             />
@@ -70,12 +70,12 @@ export function Lobby({ onStartGame, onResetGame }: LobbyProps) {
               disabled={!inputName.trim() || playerNames.length >= 12}
               className="bg-cyan-500 text-black px-6 py-3 rounded-lg font-bold disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Add
+              Agregar
             </motion.button>
           </div>
 
           <div className="text-xs text-gray-400 mb-2">
-            {playerNames.length}/12 players (min: 3)
+            {playerNames.length}/12 jugadores (min: 3)
           </div>
         </div>
 
@@ -83,7 +83,7 @@ export function Lobby({ onStartGame, onResetGame }: LobbyProps) {
           {playerNames.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-gray-500">
               <Users className="w-16 h-16 mb-2 opacity-30" />
-              <p>No players yet</p>
+              <p>Sin jugadores todavía</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -113,14 +113,13 @@ export function Lobby({ onStartGame, onResetGame }: LobbyProps) {
             whileTap={{ scale: 0.95 }}
             onClick={() => onStartGame(playerNames)}
             disabled={!canStart}
-            className={`w-full py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2 ${
-              canStart
+            className={`w-full py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2 ${canStart
                 ? 'bg-gradient-to-r from-red-600 to-red-800 text-white shadow-lg shadow-red-500/50'
                 : 'bg-gray-700 text-gray-500 cursor-not-allowed'
-            }`}
+              }`}
           >
             <Play className="w-6 h-6" />
-            Start Game
+            Comenzar Juego
           </motion.button>
 
           <motion.button
@@ -128,7 +127,7 @@ export function Lobby({ onStartGame, onResetGame }: LobbyProps) {
             onClick={onResetGame}
             className="w-full py-3 rounded-xl font-bold bg-gray-700 text-gray-300 hover:bg-gray-600"
           >
-            Reset Everything
+            Reiniciar Todo
           </motion.button>
         </div>
       </motion.div>
